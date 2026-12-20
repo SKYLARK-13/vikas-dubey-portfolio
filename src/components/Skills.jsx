@@ -1,4 +1,4 @@
-import { skillGroups } from '../data'
+import { skillCatalog, skillGroups } from '../data'
 import { useInView } from '../hooks/useInView'
 
 function SkillMeter({ name, level, active, delay }) {
@@ -28,7 +28,7 @@ function SkillMeter({ name, level, active, delay }) {
 }
 
 export default function Skills() {
-  const [ref, inView] = useInView({ threshold: 0.12 })
+  const [ref, inView] = useInView({ threshold: 0.04 })
 
   return (
     <section id="skills" className="section skills" ref={ref}>
@@ -55,6 +55,31 @@ export default function Skills() {
               ))}
             </div>
           </div>
+        ))}
+      </div>
+
+      <div className={`skill-catalog-head reveal ${inView ? 'is-visible' : ''}`}>
+        <h3>Full toolkit</h3>
+        <p>
+          Languages, architecture, state, calling, releases, testing, and tools used
+          across production apps and SDKs.
+        </p>
+      </div>
+
+      <div className={`skill-catalog reveal ${inView ? 'is-visible' : ''}`}>
+        {skillCatalog.map((group, gi) => (
+          <article
+            key={group.title}
+            className="skill-catalog__group"
+            style={{ transitionDelay: `${gi * 50}ms` }}
+          >
+            <h3>{group.title}</h3>
+            <div className="skill-chips">
+              {group.skills.map((skill) => (
+                <span key={skill}>{skill}</span>
+              ))}
+            </div>
+          </article>
         ))}
       </div>
     </section>

@@ -12,7 +12,8 @@ export default function Portfolio() {
           My <span className="accent">portfolio</span>
         </h2>
         <p className="section-head__sub">
-          Production apps and SDKs — every card links to npm, pub.dev, or the stores.
+          B2B mobile apps used by 1,000+ businesses, plus production SDKs on npm and
+          pub.dev. Every card links to the live listing.
         </p>
       </header>
 
