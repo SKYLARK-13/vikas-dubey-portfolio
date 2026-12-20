@@ -68,6 +68,15 @@ export default function Contact() {
                 </a>
               </div>
             </li>
+            <li>
+              <span className="channel-icon" aria-hidden>GH</span>
+              <div>
+                <small>GitHub</small>
+                <a href={profile.github} target="_blank" rel="noreferrer">
+                  SKYLARK-13
+                </a>
+              </div>
+            </li>
           </ul>
         </div>
 

@@ -19,7 +19,7 @@ export default function About() {
           <p className="about__summary">{profile.summary}</p>
           <ul className="info-list">
             {personalInfos.map((item) => (
-              <li key={item.label}>
+              <li key={item.label} className={item.wide ? 'info-list__wide' : undefined}>
                 <span>{item.label}</span>
                 {item.href ? (
                   <a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
@@ -32,7 +32,7 @@ export default function About() {
             ))}
           </ul>
           <a className="btn btn--primary" href={profile.resumeUrl} download>
-            Download resume
+            Download Resume
           </a>
         </div>
 
@@ -43,13 +43,11 @@ export default function About() {
               className="stat-card"
               style={{ transitionDelay: `${i * 70}ms` }}
             >
-              <p className="stat-card__value">
-                {stat.value.replace(/%$/, '')}
-                {stat.value.endsWith('%') ? (
-                  <span className="accent">%</span>
-                ) : (
-                  <span className="accent">+</span>
-                )}
+              <p
+                className={`stat-card__value${String(stat.value).length > 3 ? ' stat-card__value--compact' : ''}`}
+              >
+                {stat.value}
+                {stat.suffix ? <span className="accent">{stat.suffix}</span> : null}
               </p>
               <p className="stat-card__label">{stat.label}</p>
             </article>

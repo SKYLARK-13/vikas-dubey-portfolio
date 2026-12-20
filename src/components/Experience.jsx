@@ -2,7 +2,7 @@ import { experience, profile } from '../data'
 import { useInView } from '../hooks/useInView'
 
 export default function Experience() {
-  const [ref, inView] = useInView()
+  const [ref, inView] = useInView({ threshold: 0.08 })
 
   return (
     <section id="experience" className="section experience" ref={ref}>
@@ -40,8 +40,9 @@ export default function Experience() {
             <span className="accent"> — {profile.education.school}</span>
           </h3>
           <p>
-            Computer Science &amp; Engineering foundation that supports deep native module
-            work across Android and iOS.
+            Computer Science &amp; Engineering, CGPA {profile.education.cgpa}. Foundation
+            for native Android and iOS module work, mobile architecture, and production
+            SDK delivery.
           </p>
         </article>
       </div>

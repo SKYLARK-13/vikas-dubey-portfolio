@@ -17,16 +17,34 @@ export default function App() {
       .map((item) => document.getElementById(item.id))
       .filter(Boolean)
 
+    const visibleHeights = new Map()
+
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-        if (visible[0]?.target?.id) {
-          setActive(visible[0].target.id)
+        entries.forEach((entry) => {
+          visibleHeights.set(
+            entry.target.id,
+            entry.isIntersecting ? entry.intersectionRect.height : 0,
+          )
+        })
+
+        let nextActive = null
+        let maxHeight = 0
+        visibleHeights.forEach((height, id) => {
+          if (height > maxHeight) {
+            maxHeight = height
+            nextActive = id
+          }
+        })
+
+        if (nextActive) {
+          setActive(nextActive)
         }
       },
-      { rootMargin: '-35% 0px -45% 0px', threshold: [0.1, 0.35, 0.6] },
+      {
+        rootMargin: '-28% 0px -42% 0px',
+        threshold: [0, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1],
+      },
     )
 
     sections.forEach((section) => observer.observe(section))

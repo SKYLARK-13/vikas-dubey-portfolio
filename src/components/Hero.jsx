@@ -26,15 +26,16 @@ export default function Hero() {
           {profile.title}
         </h1>
         <p className="lead animate-in" style={{ '--d': '160ms' }}>
-          Building production React Native apps &amp; SDKs — VoIP, native modules,
-          and store-ready releases for MSG91 and Giddh.
+          5.5+ years building B2B mobile apps used by 1,000+ businesses, plus
+          production SDKs for MSG91 and Giddh — VoIP, native modules, and
+          store-ready releases.
         </p>
         <div className="hero__actions animate-in" style={{ '--d': '240ms' }}>
           <a className="btn btn--primary" href="#portfolio">
             View portfolio
           </a>
           <a className="btn btn--ghost" href={profile.resumeUrl} download>
-            Download CV
+            Download Resume
           </a>
         </div>
       </div>
